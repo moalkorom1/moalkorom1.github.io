@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdProof — تحليلات أداء الإعلانات | Zad Tech</title>
+<meta name="description" content="AdProof by Zad Tech — ad performance analytics for agencies and stores. Proof Behind Every Ad.">
+<style>
+  :root {
+    --navy: #0b1f3a;
+    --navy-2: #12294d;
+    --accent: #0f766e;
+    --accent-light: #14a396;
+    --ink: #16202e;
+    --muted: #5b6b7f;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --line: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.8;
+  }
+  .wrap { max-width: 1024px; margin: 0 auto; padding: 0 1.1rem; }
+
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 70%, #173a5e 100%);
+    color: #fff;
+    padding: 3.4rem 0 3rem;
+    text-align: center;
+  }
+  .hero .back {
+    display: inline-block;
+    color: #b9c9dc;
+    text-decoration: none;
+    font-size: .92rem;
+    font-weight: 700;
+    margin-bottom: 1.4rem;
+  }
+  .hero .back:hover { color: #fff; text-decoration: underline; }
+  .hero .brand { font-size: 2.8rem; font-weight: 800; letter-spacing: .5px; line-height: 1.2; }
+  .hero .brand span { color: var(--accent-light); }
+  .hero .motto {
+    direction: ltr;
+    font-size: 1.3rem;
+    font-weight: 600;
+    font-style: italic;
+    margin-top: .5rem;
+    color: #dbe7f5;
+  }
+  .hero .intro { max-width: 640px; margin: 1.1rem auto 0; color: #b9c9dc; font-size: 1.02rem; }
+  .status {
+    display: inline-block;
+    background: #e6f4f2;
+    color: var(--accent);
+    border: 1px solid #bfe3de;
+    font-size: .85rem;
+    font-weight: 700;
+    padding: .15rem .8rem;
+    border-radius: 999px;
+    margin-top: 1.3rem;
+  }
+  .status.on-dark { background: rgba(255,255,255,.1); color: #a7e8e0; border-color: rgba(255,255,255,.3); }
+
+  section { padding: 2.8rem 0 .6rem; }
+  h2 { font-size: 1.55rem; color: var(--navy); margin-bottom: .4rem; }
+  h2::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--accent);
+    margin-top: .35rem;
+  }
+  .section-sub { color: var(--muted); margin-bottom: 1.5rem; font-size: .98rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.1rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.3rem 1.25rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+  }
+  .card h3 { font-size: 1.12rem; color: var(--navy); line-height: 1.5; }
+  .card p { color: var(--muted); font-size: .96rem; }
+
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.1rem;
+  }
+  .plan {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.4rem 1.2rem;
+    text-align: center;
+  }
+  .plan .name {
+    direction: ltr;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: .5px;
+  }
+  .plan p { color: var(--muted); font-size: .93rem; margin-top: .4rem; }
+
+  .contact-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.4rem 1.3rem;
+    text-align: center;
+    color: var(--muted);
+  }
+  .contact-box a { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .contact-box a:hover { text-decoration: underline; }
+
+  footer {
+    margin-top: 3.2rem;
+    background: var(--navy);
+    color: #c6d4e6;
+    padding: 2rem 0 2.4rem;
+    text-align: center;
+    font-size: .95rem;
+  }
+  footer a { color: #7fd1c8; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer .links { margin-top: .5rem; display: flex; gap: 1.4rem; justify-content: center; flex-wrap: wrap; }
+  .ltr { direction: ltr; unicode-bidi: embed; }
+
+  .lang-toggle {
+    display: inline-flex;
+    gap: .25rem;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 999px;
+    padding: .25rem;
+    margin-bottom: 1.6rem;
+  }
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: #dbe7f5;
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 700;
+    padding: .3rem 1.05rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lang-btn.active { background: var(--accent); color: #fff; }
+
+  @media (max-width: 560px) {
+    .hero { padding: 2.6rem 0 2.2rem; }
+    .hero .brand { font-size: 2.1rem; }
+    .hero .motto { font-size: 1.08rem; }
+    h2 { font-size: 1.32rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="lang-toggle" role="group" aria-label="Language / اللغة">
+      <button type="button" class="lang-btn active" data-lang="ar" aria-pressed="true">العربية</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+    </div>
+    <div><a class="back" href="/" data-ar="→ العودة إلى Zad Tech" data-en="← Back to Zad Tech">→ العودة إلى Zad Tech</a></div>
+    <div class="brand" dir="ltr">Ad<span>Proof</span></div>
+    <div class="motto">"Proof Behind Every Ad."</div>
+    <p class="intro" data-ar="تحليلات أداء الإعلانات للوكالات والمتاجر — تابع حملاتك وميزانياتك ونتائجك من مكان واحد، وحوّل أرقام إعلاناتك إلى قرارات واضحة." data-en="Ad performance analytics for agencies and stores — follow your campaigns, budgets and results from one place, and turn your ad numbers into clear decisions.">تحليلات أداء الإعلانات للوكالات والمتاجر — تابع حملاتك وميزانياتك ونتائجك من مكان واحد، وحوّل أرقام إعلاناتك إلى قرارات واضحة.</p>
+    <div><span class="status on-dark" data-ar="قيد المراجعة على Huawei AppGallery" data-en="Under review on Huawei AppGallery">قيد المراجعة على Huawei AppGallery</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="features">
+    <h2 data-ar="المزايا" data-en="Features">المزايا</h2>
+    <p class="section-sub" data-ar="كل ما تحتاجه لمتابعة أداء إعلاناتك وفهمه:" data-en="Everything you need to track and understand your ad performance:">كل ما تحتاجه لمتابعة أداء إعلاناتك وفهمه:</p>
+    <div class="grid">
+
+      <article class="card">
+        <h3 data-ar="لوحة متابعة حية" data-en="Live dashboard">لوحة متابعة حية</h3>
+        <p data-ar="مؤشرات أداء رئيسية ورسوم بيانية محدّثة تعطيك صورة فورية عن نتائج حملاتك." data-en="Up-to-date key performance indicators and charts give you an instant picture of your campaign results.">مؤشرات أداء رئيسية ورسوم بيانية محدّثة تعطيك صورة فورية عن نتائج حملاتك.</p>
+      </article>
+
+      <article class="card">
+        <h3 data-ar="إدارة العملاء والحملات والإعلانات" data-en="Clients, campaigns & ads management">إدارة العملاء والحملات والإعلانات</h3>
+        <p data-ar="نظّم عملاءك وحملاتك وإعلاناتك في مكان واحد، وتابع ميزانية كل حملة وإنفاقها وعائدها." data-en="Organise your clients, campaigns and ads in one place, and track each campaign's budget, spend and return.">نظّم عملاءك وحملاتك وإعلاناتك في مكان واحد، وتابع ميزانية كل حملة وإنفاقها وعائدها.</p>
+      </article>
+
+      <article class="card">
+        <h3 data-ar="مكتبة وسائط" data-en="Media library">مكتبة وسائط</h3>
+        <p data-ar="احفظ مواد إعلاناتك الإبداعية واربطها بحملاتك لتصل إليها بسرعة متى احتجتها." data-en="Store your ad creatives and link them to your campaigns, so they are always within reach.">احفظ مواد إعلاناتك الإبداعية واربطها بحملاتك لتصل إليها بسرعة متى احتجتها.</p>
+      </article>
+
+      <article class="card">
+        <h3 data-ar="مقارنة وتحليلات" data-en="Comparison & analytics">مقارنة وتحليلات</h3>
+        <p data-ar="قارن الإعلانات والحملات جنباً إلى جنب، وتعمّق في التحليلات لتعرف ما الذي ينجح فعلاً." data-en="Compare ads and campaigns side by side, and dig into the analytics to learn what actually works.">قارن الإعلانات والحملات جنباً إلى جنب، وتعمّق في التحليلات لتعرف ما الذي ينجح فعلاً.</p>
+      </article>
+
+      <article class="card">
+        <h3 data-ar="تقارير PDF احترافية" data-en="Professional PDF reports">تقارير PDF احترافية</h3>
+        <p data-ar="تقارير جاهزة للمشاركة مع العملاء والفريق، تلخّص الأداء بشكل واضح واحترافي." data-en="Share-ready reports for clients and your team, summarising performance clearly and professionally.">تقارير جاهزة للمشاركة مع العملاء والفريق، تلخّص الأداء بشكل واضح واحترافي.</p>
+      </article>
+
+      <article class="card">
+        <h3 data-ar="مساعد ذكاء اصطناعي مدمج" data-en="Built-in AI assistant">مساعد ذكاء اصطناعي مدمج</h3>
+        <p data-ar="اسأل المساعد عن حملاتك، فيجيبك من أرقام حملاتك الحقيقية — لا من معلومات عامة." data-en="Ask the assistant about your campaigns, and it answers from your real campaign numbers — not generic information.">اسأل المساعد عن حملاتك، فيجيبك من أرقام حملاتك الحقيقية — لا من معلومات عامة.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="plans">
+    <h2 data-ar="الخطط" data-en="Plans">الخطط</h2>
+    <p class="section-sub" data-ar="خطط تناسب الأفراد والوكالات على اختلاف أحجامها، والدفع الآمن عبر Paddle." data-en="Plans for individuals and agencies of every size, with secure checkout via Paddle.">خطط تناسب الأفراد والوكالات على اختلاف أحجامها، والدفع الآمن عبر Paddle.</p>
+    <div class="plans">
+      <div class="plan">
+        <div class="name">FREE</div>
+        <p data-ar="للبدء وتجربة الأساسيات." data-en="To get started with the essentials.">للبدء وتجربة الأساسيات.</p>
+      </div>
+      <div class="plan">
+        <div class="name">STARTER</div>
+        <p data-ar="للأعمال الصغيرة وحملاتها المتنامية." data-en="For small businesses and their growing campaigns.">للأعمال الصغيرة وحملاتها المتنامية.</p>
+      </div>
+      <div class="plan">
+        <div class="name">PRO</div>
+        <p data-ar="للمحترفين الذين يديرون حملات أكثر." data-en="For professionals running more campaigns.">للمحترفين الذين يديرون حملات أكثر.</p>
+      </div>
+      <div class="plan">
+        <div class="name">AGENCY</div>
+        <p data-ar="للوكالات وفرق العمل وعملاء متعددين." data-en="For agencies, teams and multiple clients.">للوكالات وفرق العمل وعملاء متعددين.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="support">
+    <h2 data-ar="الدعم" data-en="Support">الدعم</h2>
+    <div class="contact-box">
+      <span data-ar="لأي سؤال أو مساعدة، راسلنا على:" data-en="For any question or help, write to us at:">لأي سؤال أو مساعدة، راسلنا على:</span>
+      <a href="mailto:zadtech.apps@hotmail.com"><span class="ltr">zadtech.apps@hotmail.com</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 <span class="ltr">Zad Tech</span> <span data-ar="— الأردن" data-en="— Jordan">— الأردن</span></div>
+    <div class="links">
+      <a href="/" data-ar="الصفحة الرئيسية لـ Zad Tech" data-en="Zad Tech homepage">الصفحة الرئيسية لـ Zad Tech</a>
+      <a href="mailto:zadtech.apps@hotmail.com"><span class="ltr">zadtech.apps@hotmail.com</span></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var TITLES = {
+    ar: "AdProof — تحليلات أداء الإعلانات | Zad Tech",
+    en: "AdProof — Ad Performance Analytics | Zad Tech"
+  };
+  function setLang(lang) {
+    var en = lang === "en";
+    var html = document.documentElement;
+    html.lang = en ? "en" : "ar";
+    html.dir = en ? "ltr" : "rtl";
+    document.title = TITLES[en ? "en" : "ar"];
+    var nodes = document.querySelectorAll("[data-ar]");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = en ? nodes[i].getAttribute("data-en") : nodes[i].getAttribute("data-ar");
+    }
+    var btns = document.querySelectorAll(".lang-btn");
+    for (var j = 0; j < btns.length; j++) {
+      var active = btns[j].getAttribute("data-lang") === (en ? "en" : "ar");
+      btns[j].classList.toggle("active", active);
+      btns[j].setAttribute("aria-pressed", active ? "true" : "false");
+    }
+    try { localStorage.setItem("zt-lang", en ? "en" : "ar"); } catch (e) {}
+  }
+  var btns = document.querySelectorAll(".lang-btn");
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].addEventListener("click", function () { setLang(this.getAttribute("data-lang")); });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("zt-lang"); } catch (e) {}
+  if (saved === "en") setLang("en");
+})();
+</script>
+
+</body>
+</html>

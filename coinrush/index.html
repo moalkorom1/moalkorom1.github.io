@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coin Rush — متجر شحن الألعاب والبطاقات | Zad Tech</title>
+<meta name="description" content="Coin Rush by Zad Tech — a game top-up and gift-card store: PUBG Mobile UC, Free Fire, PlayStation, Xbox, Steam and Telegram Premium.">
+<style>
+  :root {
+    --navy: #0b1f3a;
+    --navy-2: #12294d;
+    --accent: #0f766e;
+    --accent-light: #14a396;
+    --ink: #16202e;
+    --muted: #5b6b7f;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --line: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.8;
+  }
+  .wrap { max-width: 1024px; margin: 0 auto; padding: 0 1.1rem; }
+
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 70%, #173a5e 100%);
+    color: #fff;
+    padding: 3.4rem 0 3rem;
+    text-align: center;
+  }
+  .hero .back {
+    display: inline-block;
+    color: #b9c9dc;
+    text-decoration: none;
+    font-size: .92rem;
+    font-weight: 700;
+    margin-bottom: 1.4rem;
+  }
+  .hero .back:hover { color: #fff; text-decoration: underline; }
+  .hero .brand { font-size: 2.8rem; font-weight: 800; letter-spacing: .5px; line-height: 1.2; }
+  .hero .brand span { color: var(--accent-light); }
+  .hero .intro { max-width: 640px; margin: 1.1rem auto 0; color: #b9c9dc; font-size: 1.02rem; }
+  .status {
+    display: inline-block;
+    font-size: .85rem;
+    font-weight: 700;
+    padding: .15rem .8rem;
+    border-radius: 999px;
+    margin-top: 1.3rem;
+  }
+  .status.on-dark { background: #e8f6ec; color: #177245; border: 1px solid #bfe6cc; }
+  .hero .cta-btn {
+    display: inline-block;
+    margin-top: 1.7rem;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: .7rem 2.1rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1.06rem;
+  }
+  .hero .cta-btn:hover { background: var(--accent-light); }
+
+  section { padding: 2.8rem 0 .6rem; }
+  h2 { font-size: 1.55rem; color: var(--navy); margin-bottom: .4rem; }
+  h2::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--accent);
+    margin-top: .35rem;
+  }
+  .section-sub { color: var(--muted); margin-bottom: 1.5rem; font-size: .98rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.1rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.3rem 1.25rem 1.1rem;
+  }
+  .card h3 { font-size: 1.12rem; color: var(--navy); line-height: 1.5; margin-bottom: .5rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .tag {
+    direction: ltr;
+    background: #eef4f8;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: .86rem;
+    font-weight: 600;
+    padding: .08rem .65rem;
+    border-radius: 999px;
+  }
+
+  .steps { list-style: none; counter-reset: step; display: grid; gap: .8rem; }
+  .steps li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    gap: .9rem;
+    align-items: flex-start;
+    color: var(--muted);
+    font-size: .97rem;
+  }
+  .steps .num {
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .steps .txt { padding-top: .15rem; }
+
+  .contact-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.4rem 1.3rem;
+    text-align: center;
+    color: var(--muted);
+  }
+  .contact-box a { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .contact-box a:hover { text-decoration: underline; }
+  .wa-btn {
+    display: inline-block;
+    margin-top: .7rem;
+    background: #177245;
+    color: #fff !important;
+    padding: .5rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none !important;
+  }
+
+  footer {
+    margin-top: 3.2rem;
+    background: var(--navy);
+    color: #c6d4e6;
+    padding: 2rem 0 2.4rem;
+    text-align: center;
+    font-size: .95rem;
+  }
+  footer a { color: #7fd1c8; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer .links { margin-top: .5rem; display: flex; gap: 1.4rem; justify-content: center; flex-wrap: wrap; }
+  .ltr { direction: ltr; unicode-bidi: embed; }
+
+  .lang-toggle {
+    display: inline-flex;
+    gap: .25rem;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 999px;
+    padding: .25rem;
+    margin-bottom: 1.6rem;
+  }
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: #dbe7f5;
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 700;
+    padding: .3rem 1.05rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lang-btn.active { background: var(--accent); color: #fff; }
+
+  @media (max-width: 560px) {
+    .hero { padding: 2.6rem 0 2.2rem; }
+    .hero .brand { font-size: 2.1rem; }
+    h2 { font-size: 1.32rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="lang-toggle" role="group" aria-label="Language / اللغة">
+      <button type="button" class="lang-btn active" data-lang="ar" aria-pressed="true">العربية</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+    </div>
+    <div><a class="back" href="/" data-ar="→ العودة إلى Zad Tech" data-en="← Back to Zad Tech">→ العودة إلى Zad Tech</a></div>
+    <div class="brand" dir="ltr">Coin <span>Rush</span></div>
+    <p class="intro" data-ar="متجر شحن الألعاب والبطاقات — اشحن شدات وجواهر ألعابك، واشترِ بطاقات الهدايا والاشتراكات، بدفع آمن وتسليم سريع." data-en="A game top-up and gift-card store — top up your game currency and diamonds, buy gift cards and subscriptions, with secure payment and fast delivery.">متجر شحن الألعاب والبطاقات — اشحن شدات وجواهر ألعابك، واشترِ بطاقات الهدايا والاشتراكات، بدفع آمن وتسليم سريع.</p>
+    <div><a class="cta-btn" href="https://coin-rush-2d79a.web.app/" data-ar="افتح المتجر وحمّل التطبيق" data-en="Open the store & get the app">افتح المتجر وحمّل التطبيق</a></div>
+    <div><span class="status on-dark" data-ar="يعمل الآن" data-en="Live now">يعمل الآن</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="catalog">
+    <h2 data-ar="أقسام المتجر" data-en="Store sections">أقسام المتجر</h2>
+    <p class="section-sub" data-ar="ثلاثة أقسام رئيسية تغطي أشهر الألعاب والبطاقات والاشتراكات:" data-en="Three main sections covering the most popular games, cards and subscriptions:">ثلاثة أقسام رئيسية تغطي أشهر الألعاب والبطاقات والاشتراكات:</p>
+    <div class="grid">
+
+      <article class="card">
+        <h3 data-ar="شحن ألعاب" data-en="Game top-ups">شحن ألعاب</h3>
+        <div class="tags">
+          <span class="tag">PUBG Mobile UC</span>
+          <span class="tag">Free Fire</span>
+          <span class="tag">Yalla Ludo</span>
+          <span class="tag">Mobile Legends</span>
+          <span class="tag">Roblox</span>
+          <span class="tag">Minecraft</span>
+          <span class="tag">8 Ball Pool</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 data-ar="بطاقات هدايا" data-en="Gift cards">بطاقات هدايا</h3>
+        <div class="tags">
+          <span class="tag">PlayStation</span>
+          <span class="tag">Xbox</span>
+          <span class="tag">Steam</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 data-ar="اشتراكات" data-en="Subscriptions">اشتراكات</h3>
+        <div class="tags">
+          <span class="tag">Telegram Premium</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="how">
+    <h2 data-ar="كيف يعمل المتجر؟" data-en="How it works">كيف يعمل المتجر؟</h2>
+    <p class="section-sub" data-ar="ست خطوات بسيطة من اختيار المنتج حتى وصول الشحن:" data-en="Six simple steps from choosing a product to receiving your top-up:">ست خطوات بسيطة من اختيار المنتج حتى وصول الشحن:</p>
+    <ol class="steps">
+      <li><span class="num">1</span><span class="txt" data-ar="اختر القسم والمنتج الذي تريده." data-en="Choose the section and the product you want.">اختر القسم والمنتج الذي تريده.</span></li>
+      <li><span class="num">2</span><span class="txt" data-ar="أضف المنتج إلى السلة." data-en="Add the product to your cart.">أضف المنتج إلى السلة.</span></li>
+      <li><span class="num">3</span><span class="txt" data-ar="سجّل دخولك بحساب Google أو بريدك الإلكتروني." data-en="Sign in with Google or your email.">سجّل دخولك بحساب Google أو بريدك الإلكتروني.</span></li>
+      <li><span class="num">4</span><span class="txt" data-ar="أدخل معرّف اللاعب (Player ID) الخاص بك للشحن المباشر." data-en="Enter your Player ID for a direct top-up.">أدخل معرّف اللاعب (Player ID) الخاص بك للشحن المباشر.</span></li>
+      <li><span class="num">5</span><span class="txt"><span data-ar="ادفع عبر" data-en="Pay via">ادفع عبر</span> <span class="ltr">Paymento</span> <span data-ar="(صفحة دفع سريعة وآمنة) أو بعملة" data-en="(a fast, secure payment page) or with"> (صفحة دفع سريعة وآمنة) أو بعملة</span> <span class="ltr">USDT</span> <span data-ar="على شبكة" data-en="on the">على شبكة</span> <span class="ltr">TRC20</span><span data-ar="." data-en=".">.</span></span></li>
+      <li><span class="num">6</span><span class="txt" data-ar="يؤكّد المتجر طلبك ويصلك الشحن أو الكود." data-en="The store confirms your order and delivers the top-up or code.">يؤكّد المتجر طلبك ويصلك الشحن أو الكود.</span></li>
+    </ol>
+  </section>
+
+  <section id="contact">
+    <h2 data-ar="للاستفسار" data-en="Inquiries">للاستفسار</h2>
+    <div class="contact-box">
+      <div data-ar="لأي استفسار عن طلبك أو منتجات المتجر، تواصل معنا عبر واتساب:" data-en="For any inquiry about your order or the store's products, reach us on WhatsApp:">لأي استفسار عن طلبك أو منتجات المتجر، تواصل معنا عبر واتساب:</div>
+      <a class="wa-btn" href="https://wa.me/962780566344"><span class="ltr">WhatsApp · 0780566344</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 <span class="ltr">Zad Tech</span> <span data-ar="— الأردن" data-en="— Jordan">— الأردن</span></div>
+    <div class="links">
+      <a href="/" data-ar="الصفحة الرئيسية لـ Zad Tech" data-en="Zad Tech homepage">الصفحة الرئيسية لـ Zad Tech</a>
+      <a href="mailto:zadtech.apps@hotmail.com"><span class="ltr">zadtech.apps@hotmail.com</span></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var TITLES = {
+    ar: "Coin Rush — متجر شحن الألعاب والبطاقات | Zad Tech",
+    en: "Coin Rush — Game Top-ups & Gift Cards | Zad Tech"
+  };
+  function setLang(lang) {
+    var en = lang === "en";
+    var html = document.documentElement;
+    html.lang = en ? "en" : "ar";
+    html.dir = en ? "ltr" : "rtl";
+    document.title = TITLES[en ? "en" : "ar"];
+    var nodes = document.querySelectorAll("[data-ar]");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = en ? nodes[i].getAttribute("data-en") : nodes[i].getAttribute("data-ar");
+    }
+    var btns = document.querySelectorAll(".lang-btn");
+    for (var j = 0; j < btns.length; j++) {
+      var active = btns[j].getAttribute("data-lang") === (en ? "en" : "ar");
+      btns[j].classList.toggle("active", active);
+      btns[j].setAttribute("aria-pressed", active ? "true" : "false");
+    }
+    try { localStorage.setItem("zt-lang", en ? "en" : "ar"); } catch (e) {}
+  }
+  var btns = document.querySelectorAll(".lang-btn");
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].addEventListener("click", function () { setLang(this.getAttribute("data-lang")); });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("zt-lang"); } catch (e) {}
+  if (saved === "en") setLang("en");
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PocketKit — Secure checkout</title>
+<meta name="description" content="Secure PocketKit Pro subscription checkout, powered by Paddle."/>
+<script src="https://cdn.paddle.com/paddle/paddle.js"></script>
+<style>
+  :root{
+    --teal:#0F766E; --amber:#F59E0B; --ink:#134E4A;
+    --bg:#F8FAF9; --border:#D7E0DC; --error:#DC2626; --gray:#5B6B66;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#0B2422}
+  header{background:var(--teal);color:#fff;padding:14px 20px}
+  header .inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  header .logo{font-size:20px;font-weight:800;letter-spacing:.2px}
+  header .logo span{color:var(--amber)}
+  header .sub{font-size:13px;color:#CDEAE4;margin-left:auto}
+  main{max-width:760px;margin:24px auto;padding:0 16px 40px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px}
+  #status{font-size:14px;color:var(--gray);text-align:center;padding:18px 8px}
+  #status.error{color:var(--error);font-weight:600}
+  .paddle-inline-checkout{width:100%}
+  footer{max-width:760px;margin:0 auto;padding:0 16px 28px;font-size:12px;color:var(--gray);text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <div class="logo">Pocket<span>Kit</span></div>
+    <div class="sub">Secure checkout · Powered by Paddle</div>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <div id="status">Loading secure checkout…</div>
+    <div id="paddle-slot" class="paddle-inline-checkout"></div>
+  </div>
+</main>
+<footer>Payments are processed securely by Paddle. PocketKit never sees or stores your card details.</footer>
+
+<script>
+(function () {
+  var statusEl = document.getElementById('status');
+
+  // The app (PaddleCheckoutChannel.kt) registers this bridge in
+  // the checkout WebView. Names must match exactly.
+  function bridge(name, arg) {
+    try {
+      if (window.PocketKitBridge && typeof PocketKitBridge[name] === 'function') {
+        if (arg === undefined) { PocketKitBridge[name](); } else { PocketKitBridge[name](arg); }
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var plan = (params.get('plan') || '').trim();
+  var passthrough = params.get('passthrough') || '';
+
+  // Plan must be a numeric Classic plan/product id.
+  if (!plan || !/^\d+$/.test(plan)) {
+    statusEl.textContent = 'Invalid checkout link.';
+    statusEl.className = 'error';
+    bridge('onError', JSON.stringify({ error: 'Invalid checkout link: missing or invalid plan id.' }));
+    return;
+  }
+
+  // Report "rendered" as soon as Paddle inserts its checkout
+  // iframe into the page.
+  var poller = setInterval(function () {
+    if (document.getElementsByTagName('iframe').length > 0) {
+      clearInterval(poller);
+      statusEl.style.display = 'none';
+      bridge('onRendered');
+    }
+  }, 500);
+
+  function fail(message) {
+    statusEl.style.display = 'block';
+    statusEl.textContent = message;
+    statusEl.className = 'error';
+    bridge('onError', JSON.stringify({ error: message }));
+  }
+
+  if (typeof Paddle === 'undefined') {
+    fail('The payment library failed to load. Please check your connection and try again.');
+    return;
+  }
+
+  try {
+    // Zad Tech Paddle Classic vendor — the same account AdProof
+    // uses. Keep in sync with PaddleConfig.vendorId in the app.
+    Paddle.Setup({ vendor: 156643 });
+    Paddle.Checkout.open({
+      method: 'inline',
+      frameTarget: 'paddle-inline-checkout',
+      frameInitialHeight: 450,
+      frameStyle: 'width:100%; min-width:312px; background-color: transparent; border: none;',
+      product: parseInt(plan, 10),
+      passthrough: passthrough || undefined,
+      successCallback: function (data) {
+        if (!bridge('onSuccess', JSON.stringify(data))) {
+          // Desktop-browser fallback (no Android bridge present).
+          statusEl.style.display = 'block';
+          statusEl.className = '';
+          statusEl.textContent = 'Payment completed. You can close this page.';
+        }
+      },
+      errorCallback: function (data) {
+        if (!bridge('onError', JSON.stringify(data))) {
+          statusEl.style.display = 'block';
+          statusEl.className = 'error';
+          statusEl.textContent = 'Something went wrong with the checkout. Please try again.';
+        }
+      },
+      closeCallback: function () { bridge('onClose'); }
+    });
+  } catch (e) {
+    fail('Could not start the checkout: ' + e);
+  }
+})();
+</script>
+</body>
+</html>

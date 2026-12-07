@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zad Tech — تطبيقات أندرويد من الأردن</title>
+<meta name="description" content="Zad Tech — استوديو برمجيات مستقل من الأردن يطوّر تطبيقات أندرويد عملية: PocketKit وAdProof وKenz وOrbital وTT Coins.">
+<style>
+  :root {
+    --navy: #0b1f3a;
+    --navy-2: #12294d;
+    --accent: #0f766e;
+    --accent-light: #14a396;
+    --ink: #16202e;
+    --muted: #5b6b7f;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --line: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.8;
+  }
+  .wrap { max-width: 1024px; margin: 0 auto; padding: 0 1.1rem; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 70%, #173a5e 100%);
+    color: #fff;
+    padding: 4.2rem 0 3.6rem;
+    text-align: center;
+  }
+  .hero .brand {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: .5px;
+    line-height: 1.2;
+  }
+  .hero .brand span { color: var(--accent-light); }
+  .hero .tagline {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-top: .6rem;
+    color: #dbe7f5;
+  }
+  .hero .intro {
+    max-width: 640px;
+    margin: 1.2rem auto 0;
+    color: #b9c9dc;
+    font-size: 1.02rem;
+  }
+  .hero .contact-btn {
+    display: inline-block;
+    margin-top: 1.8rem;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: .55rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: .98rem;
+  }
+  .hero .contact-btn:hover { background: var(--accent-light); }
+
+  /* Sections */
+  section { padding: 3rem 0 1rem; }
+  h2 {
+    font-size: 1.6rem;
+    color: var(--navy);
+    margin-bottom: .4rem;
+  }
+  h2::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--accent);
+    margin-top: .35rem;
+  }
+  .section-sub { color: var(--muted); margin-bottom: 1.6rem; font-size: .98rem; }
+
+  /* App cards */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.1rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.4rem 1.3rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+  .card h3 { font-size: 1.25rem; color: var(--navy); line-height: 1.4; }
+  .card h3 .lat { direction: ltr; unicode-bidi: embed; }
+  .card p { color: var(--muted); font-size: .97rem; flex: 1; }
+  .card .motto {
+    direction: ltr;
+    text-align: right;
+    font-style: italic;
+    color: var(--accent);
+    font-size: .92rem;
+  }
+  .status {
+    display: inline-block;
+    align-self: flex-start;
+    background: #e6f4f2;
+    color: var(--accent);
+    border: 1px solid #bfe3de;
+    font-size: .82rem;
+    font-weight: 700;
+    padding: .12rem .7rem;
+    border-radius: 999px;
+  }
+  .status.live { background: #e8f6ec; color: #177245; border-color: #bfe6cc; }
+  .card a.more {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: .92rem;
+  }
+  .card a.more:hover { text-decoration: underline; }
+
+  /* In-development small cards */
+  .grid.small { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card.mini { padding: 1.1rem 1.15rem; }
+  .card.mini h3 { font-size: 1.08rem; }
+  .card.mini p { font-size: .92rem; }
+
+  /* Footer */
+  footer {
+    margin-top: 3.2rem;
+    background: var(--navy);
+    color: #c6d4e6;
+    padding: 2rem 0 2.4rem;
+    text-align: center;
+    font-size: .95rem;
+  }
+  footer a { color: #7fd1c8; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer .links { margin-top: .5rem; display: flex; gap: 1.4rem; justify-content: center; flex-wrap: wrap; }
+  .ltr { direction: ltr; unicode-bidi: embed; }
+
+  /* Language toggle */
+  .lang-toggle {
+    display: inline-flex;
+    gap: .25rem;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 999px;
+    padding: .25rem;
+    margin-bottom: 1.8rem;
+  }
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: #dbe7f5;
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 700;
+    padding: .3rem 1.05rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lang-btn.active { background: var(--accent); color: #fff; }
+  html[dir="ltr"] .card .motto { text-align: left; }
+
+  @media (max-width: 560px) {
+    .hero { padding: 3rem 0 2.6rem; }
+    .hero .brand { font-size: 2.3rem; }
+    .hero .tagline { font-size: 1.12rem; }
+    h2 { font-size: 1.35rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="lang-toggle" role="group" aria-label="Language / اللغة">
+      <button type="button" class="lang-btn active" data-lang="ar" aria-pressed="true">العربية</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+    </div>
+    <div class="brand" dir="ltr">Zad <span>Tech</span></div>
+    <div class="tagline" data-ar="نطوّر تطبيقات أندرويد عملية من الأردن" data-en="We build practical Android apps from Jordan">نطوّر تطبيقات أندرويد عملية من الأردن</div>
+    <p class="intro">
+      <span class="ltr">Zad Tech</span> <span data-ar="استوديو برمجيات مستقل من الأردن، يبني تطبيقات أندرويد عملية في الإنتاجية وتحليلات الإعلانات والتواصل وتجارب التقنية المالية — أدوات خفيفة وسريعة مصممة للاستخدام اليومي الحقيقي." data-en="is an independent software studio from Jordan, building practical Android apps for productivity, ad analytics, communication and fintech experiments — lightweight, fast tools designed for real everyday use.">استوديو برمجيات مستقل من الأردن، يبني تطبيقات أندرويد عملية
+      في الإنتاجية وتحليلات الإعلانات والتواصل وتجارب التقنية المالية — أدوات خفيفة وسريعة
+      مصممة للاستخدام اليومي الحقيقي.</span>
+    </p>
+    <a class="contact-btn" href="mailto:zadtech.apps@hotmail.com" data-ar="تواصل معنا" data-en="Contact us">تواصل معنا</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="apps">
+    <h2 data-ar="تطبيقاتنا" data-en="Our Apps">تطبيقاتنا</h2>
+    <p class="section-sub"><span data-ar="تطبيقات من تطوير" data-en="Apps built by">تطبيقات من تطوير</span> <span class="ltr">Zad Tech</span> <span data-ar="— بعضها متاح الآن وبعضها في طريقه إلى المتاجر." data-en="— some are available now, and others are on their way to the stores.">— بعضها متاح الآن وبعضها في طريقه إلى المتاجر.</span></p>
+    <div class="grid">
+
+      <article class="card">
+        <h3><span class="lat">PocketKit</span></h3>
+        <p data-ar="أدوات يومية تعمل بالكامل دون اتصال: ماسح مستندات مع تعرّف ضوئي على النصوص بالعربية والإنجليزية، وأدوات PDF، وملاحظات ومهام ومصاريف — كل بياناتك تبقى على جهازك." data-en="Everyday tools that work fully offline: a document scanner with optical character recognition in Arabic and English, PDF tools, and notes, tasks and expenses — all your data stays on your device.">أدوات يومية تعمل بالكامل دون اتصال: ماسح مستندات مع تعرّف ضوئي على النصوص بالعربية والإنجليزية، وأدوات PDF، وملاحظات ومهام ومصاريف — كل بياناتك تبقى على جهازك.</p>
+        <span class="status" data-ar="قريباً على Huawei AppGallery" data-en="Coming soon on Huawei AppGallery">قريباً على Huawei AppGallery</span>
+        <a class="more" href="https://pocketkit-zadtech.web.app" data-ar="صفحة التطبيق" data-en="App page">صفحة التطبيق</a>
+        <a class="more" href="/pocketkit/privacy/" data-ar="سياسة خصوصية PocketKit" data-en="PocketKit Privacy Policy">سياسة خصوصية PocketKit</a>
+      </article>
+
+      <article class="card">
+        <h3><span class="lat">AdProof</span></h3>
+        <p data-ar="تحليلات أداء الإعلانات للوكالات والمتاجر: تتبّع الحملات والميزانيات وعائد الإنفاق الإعلاني (ROAS)، مع تقارير PDF ومساعد ذكاء اصطناعي يقرأ أرقام حملاتك." data-en="Ad performance analytics for agencies and stores: track campaigns, budgets and return on ad spend (ROAS), with PDF reports and an AI assistant that reads your campaign numbers.">تحليلات أداء الإعلانات للوكالات والمتاجر: تتبّع الحملات والميزانيات وعائد الإنفاق الإعلاني (ROAS)، مع تقارير PDF ومساعد ذكاء اصطناعي يقرأ أرقام حملاتك.</p>
+        <div class="motto">"Proof Behind Every Ad."</div>
+        <span class="status" data-ar="قيد المراجعة على Huawei AppGallery" data-en="Under review on Huawei AppGallery">قيد المراجعة على Huawei AppGallery</span>
+        <a class="more" href="/adproof/" data-ar="صفحة التطبيق" data-en="App page">صفحة التطبيق</a>
+      </article>
+
+      <article class="card">
+        <h3><span class="lat">Kenz</span></h3>
+        <p data-ar="تطبيق تعدين عملة KNZ من الهاتف بنقرة واحدة يومياً. المشروع حالياً في مرحلة تجريبية (Test phase) والعملة دون أي قيمة مالية في الوقت الحالي." data-en="A phone mining app for the KNZ coin, with a single tap a day. The project is currently in a test phase, and the coin has no monetary value at this time.">تطبيق تعدين عملة KNZ من الهاتف بنقرة واحدة يومياً. المشروع حالياً في مرحلة تجريبية (Test phase) والعملة دون أي قيمة مالية في الوقت الحالي.</p>
+        <span class="status" data-ar="قيد الإطلاق" data-en="Launching soon">قيد الإطلاق</span>
+        <a class="more" href="https://kenz-f679c.web.app" data-ar="زيارة موقع Kenz" data-en="Visit the Kenz website">زيارة موقع Kenz</a>
+      </article>
+
+      <article class="card">
+        <h3><span class="lat">Orbital</span></h3>
+        <p data-ar="تطبيق مراسلة بثيم الفضاء: محادثات سريعة، مكالمات صوت وفيديو، مجموعات، ومنشورات وريلز — تجربة تواصل خفيفة بشكل مختلف." data-en="A space-themed messaging app: fast chats, voice and video calls, groups, and posts and Reels — a lightweight communication experience with a different twist.">تطبيق مراسلة بثيم الفضاء: محادثات سريعة، مكالمات صوت وفيديو، مجموعات، ومنشورات وريلز — تجربة تواصل خفيفة بشكل مختلف.</p>
+        <span class="status" data-ar="قيد المراجعة على Huawei AppGallery" data-en="Under review on Huawei AppGallery">قيد المراجعة على Huawei AppGallery</span>
+        <a class="more" href="https://orbital-api-production-8b673226.up.railway.app" data-ar="زيارة موقع Orbital" data-en="Visit the Orbital website">زيارة موقع Orbital</a>
+      </article>
+
+      <article class="card">
+        <h3><span class="lat">TT Coins</span></h3>
+        <p><span data-ar="تطبيق" data-en="The">تطبيق</span> <span class="ltr">TT Coins</span> <span data-ar="من" data-en="app by">من</span> <span class="ltr">Zad Tech</span><span data-ar="، متاح الآن للتحميل." data-en=", available now for download.">، متاح الآن للتحميل.</span></p>
+        <span class="status live" data-ar="متوفر على Huawei AppGallery" data-en="Available on Huawei AppGallery">متوفر على Huawei AppGallery</span>
+        <a class="more" href="/ttcoins/" data-ar="صفحة التطبيق" data-en="App page">صفحة التطبيق</a>
+      </article>
+
+      <article class="card">
+        <h3><span class="lat">Coin Rush</span></h3>
+        <p data-ar="متجر شحن الألعاب والبطاقات — شحن مباشر لشدات وجواهر الألعاب (ببجي موبايل، فري فاير، يلا لودو وغيرها)، بطاقات هدايا (بلايستيشن، إكس بوكس، ستيم)، واشتراكات مثل تيليجرام بريميوم، مع دفع آمن وسريع." data-en="A game top-up and gift-card store — direct top-ups for game currency and diamonds (PUBG Mobile, Free Fire, Yalla Ludo and more), gift cards (PlayStation, Xbox, Steam), and subscriptions like Telegram Premium, with secure, fast payment.">متجر شحن الألعاب والبطاقات — شحن مباشر لشدات وجواهر الألعاب (ببجي موبايل، فري فاير، يلا لودو وغيرها)، بطاقات هدايا (بلايستيشن، إكس بوكس، ستيم)، واشتراكات مثل تيليجرام بريميوم، مع دفع آمن وسريع.</p>
+        <span class="status live" data-ar="يعمل الآن" data-en="Live now">يعمل الآن</span>
+        <a class="more" href="https://coin-rush-2d79a.web.app/" data-ar="المتجر" data-en="Store">المتجر</a>
+        <a class="more" href="/coinrush/" data-ar="صفحة التطبيق" data-en="App page">صفحة التطبيق</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="in-development">
+    <h2 data-ar="قيد التطوير" data-en="In Development">قيد التطوير</h2>
+    <p class="section-sub" data-ar="مشاريع نعمل عليها حالياً ولم تُطلق بعد." data-en="Projects we are currently working on that have not launched yet.">مشاريع نعمل عليها حالياً ولم تُطلق بعد.</p>
+    <div class="grid small">
+
+      <article class="card mini">
+        <h3><span class="lat">OnTheDoor</span></h3>
+        <p data-ar="منصة توصيل بثلاثة أطراف: عميل وتاجر وسائق." data-en="A delivery platform with three sides: a customer, a merchant and a driver.">منصة توصيل بثلاثة أطراف: عميل وتاجر وسائق.</p>
+      </article>
+
+      <article class="card mini">
+        <h3><span class="lat">Haki</span><span data-ar=" — حكي" data-en=""> — حكي</span></h3>
+        <p data-ar="تطبيق مراسلة خفيف وسريع — دون إعلانات نهائياً." data-en="A lightweight, fast messaging app — with no ads at all.">تطبيق مراسلة خفيف وسريع — دون إعلانات نهائياً.</p>
+      </article>
+
+      <article class="card mini">
+        <h3><span class="lat">KeyBox</span></h3>
+        <p data-ar="منصة شحن رقمي للألعاب والتطبيقات، موجهة لأصحاب المحلات في الأردن." data-en="A digital top-up platform for games and apps, aimed at shop owners in Jordan.">منصة شحن رقمي للألعاب والتطبيقات، موجهة لأصحاب المحلات في الأردن.</p>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 <span class="ltr">Zad Tech</span> <span data-ar="— الأردن" data-en="— Jordan">— الأردن</span></div>
+    <div class="links">
+      <a href="mailto:zadtech.apps@hotmail.com"><span class="ltr">zadtech.apps@hotmail.com</span></a>
+      <a href="/pocketkit/privacy/" data-ar="سياسة خصوصية PocketKit" data-en="PocketKit Privacy Policy">سياسة خصوصية PocketKit</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var TITLES = {
+    ar: "Zad Tech — تطبيقات أندرويد من الأردن",
+    en: "Zad Tech — Practical Android Apps from Jordan"
+  };
+  function setLang(lang) {
+    var en = lang === "en";
+    var html = document.documentElement;
+    html.lang = en ? "en" : "ar";
+    html.dir = en ? "ltr" : "rtl";
+    document.title = TITLES[en ? "en" : "ar"];
+    var nodes = document.querySelectorAll("[data-ar]");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = en ? nodes[i].getAttribute("data-en") : nodes[i].getAttribute("data-ar");
+    }
+    var btns = document.querySelectorAll(".lang-btn");
+    for (var j = 0; j < btns.length; j++) {
+      var active = btns[j].getAttribute("data-lang") === (en ? "en" : "ar");
+      btns[j].classList.toggle("active", active);
+      btns[j].setAttribute("aria-pressed", active ? "true" : "false");
+    }
+    try { localStorage.setItem("zt-lang", en ? "en" : "ar"); } catch (e) {}
+  }
+  var btns = document.querySelectorAll(".lang-btn");
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].addEventListener("click", function () { setLang(this.getAttribute("data-lang")); });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("zt-lang"); } catch (e) {}
+  if (saved === "en") setLang("en");
+})();
+</script>
+
+</body>
+</html>

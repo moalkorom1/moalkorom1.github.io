@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TT Coins | Zad Tech</title>
+<meta name="description" content="TT Coins — an app by Zad Tech, available now on Huawei AppGallery.">
+<style>
+  :root {
+    --navy: #0b1f3a;
+    --navy-2: #12294d;
+    --accent: #0f766e;
+    --accent-light: #14a396;
+    --ink: #16202e;
+    --muted: #5b6b7f;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --line: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.8;
+  }
+  .wrap { max-width: 1024px; margin: 0 auto; padding: 0 1.1rem; }
+
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 70%, #173a5e 100%);
+    color: #fff;
+    padding: 3.4rem 0 3rem;
+    text-align: center;
+  }
+  .hero .back {
+    display: inline-block;
+    color: #b9c9dc;
+    text-decoration: none;
+    font-size: .92rem;
+    font-weight: 700;
+    margin-bottom: 1.4rem;
+  }
+  .hero .back:hover { color: #fff; text-decoration: underline; }
+  .hero .brand { font-size: 2.8rem; font-weight: 800; letter-spacing: .5px; line-height: 1.2; }
+  .hero .brand span { color: var(--accent-light); }
+  .hero .intro { max-width: 640px; margin: 1.1rem auto 0; color: #b9c9dc; font-size: 1.02rem; }
+  .status {
+    display: inline-block;
+    font-size: .85rem;
+    font-weight: 700;
+    padding: .15rem .8rem;
+    border-radius: 999px;
+    margin-top: 1.3rem;
+  }
+  .status.on-dark { background: #e8f6ec; color: #177245; border: 1px solid #bfe6cc; }
+
+  section { padding: 2.8rem 0 .6rem; }
+  h2 { font-size: 1.55rem; color: var(--navy); margin-bottom: .4rem; }
+  h2::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--accent);
+    margin-top: .35rem;
+  }
+  .contact-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.4rem 1.3rem;
+    text-align: center;
+    color: var(--muted);
+  }
+  .contact-box a { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .contact-box a:hover { text-decoration: underline; }
+
+  footer {
+    margin-top: 3.2rem;
+    background: var(--navy);
+    color: #c6d4e6;
+    padding: 2rem 0 2.4rem;
+    text-align: center;
+    font-size: .95rem;
+  }
+  footer a { color: #7fd1c8; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer .links { margin-top: .5rem; display: flex; gap: 1.4rem; justify-content: center; flex-wrap: wrap; }
+  .ltr { direction: ltr; unicode-bidi: embed; }
+
+  .lang-toggle {
+    display: inline-flex;
+    gap: .25rem;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 999px;
+    padding: .25rem;
+    margin-bottom: 1.6rem;
+  }
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: #dbe7f5;
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 700;
+    padding: .3rem 1.05rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lang-btn.active { background: var(--accent); color: #fff; }
+
+  @media (max-width: 560px) {
+    .hero { padding: 2.6rem 0 2.2rem; }
+    .hero .brand { font-size: 2.1rem; }
+    h2 { font-size: 1.32rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="lang-toggle" role="group" aria-label="Language / اللغة">
+      <button type="button" class="lang-btn active" data-lang="ar" aria-pressed="true">العربية</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+    </div>
+    <div><a class="back" href="/" data-ar="→ العودة إلى Zad Tech" data-en="← Back to Zad Tech">→ العودة إلى Zad Tech</a></div>
+    <div class="brand" dir="ltr">TT <span>Coins</span></div>
+    <p class="intro"><span data-ar="تطبيق من تطوير" data-en="An app developed by">تطبيق من تطوير</span> <span class="ltr">Zad Tech</span><span data-ar="، الاستوديو المستقل من الأردن." data-en=", the independent studio from Jordan.">، الاستوديو المستقل من الأردن.</span></p>
+    <div><span class="status on-dark" data-ar="متوفر الآن على Huawei AppGallery" data-en="Available now on Huawei AppGallery">متوفر الآن على Huawei AppGallery</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="support">
+    <h2 data-ar="الدعم" data-en="Support">الدعم</h2>
+    <div class="contact-box">
+      <span data-ar="لأي سؤال أو مساعدة بخصوص التطبيق، راسلنا على:" data-en="For any question or help with the app, write to us at:">لأي سؤال أو مساعدة بخصوص التطبيق، راسلنا على:</span>
+      <a href="mailto:zadtech.apps@hotmail.com"><span class="ltr">zadtech.apps@hotmail.com</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 <span class="ltr">Zad Tech</span> <span data-ar="— الأردن" data-en="— Jordan">— الأردن</span></div>
+    <div class="links">
+      <a href="/" data-ar="الصفحة الرئيسية لـ Zad Tech" data-en="Zad Tech homepage">الصفحة الرئيسية لـ Zad Tech</a>
+      <a href="mailto:zadtech.apps@hotmail.com"><span class="ltr">zadtech.apps@hotmail.com</span></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var TITLES = {
+    ar: "TT Coins | Zad Tech",
+    en: "TT Coins | Zad Tech"
+  };
+  function setLang(lang) {
+    var en = lang === "en";
+    var html = document.documentElement;
+    html.lang = en ? "en" : "ar";
+    html.dir = en ? "ltr" : "rtl";
+    document.title = TITLES[en ? "en" : "ar"];
+    var nodes = document.querySelectorAll("[data-ar]");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = en ? nodes[i].getAttribute("data-en") : nodes[i].getAttribute("data-ar");
+    }
+    var btns = document.querySelectorAll(".lang-btn");
+    for (var j = 0; j < btns.length; j++) {
+      var active = btns[j].getAttribute("data-lang") === (en ? "en" : "ar");
+      btns[j].classList.toggle("active", active);
+      btns[j].setAttribute("aria-pressed", active ? "true" : "false");
+    }
+    try { localStorage.setItem("zt-lang", en ? "en" : "ar"); } catch (e) {}
+  }
+  var btns = document.querySelectorAll(".lang-btn");
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].addEventListener("click", function () { setLang(this.getAttribute("data-lang")); });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("zt-lang"); } catch (e) {}
+  if (saved === "en") setLang("en");
+})();
+</script>
+
+</body>
+</html>
